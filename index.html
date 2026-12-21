@@ -62,7 +62,12 @@ body{font-family:Nunito,system-ui,sans-serif;color:#E1F5EE;user-select:none;-web
 #ft{position:relative;background:#791F1F;border-radius:10px;padding:14px 16px;text-align:center;max-width:82%;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
 #ft.ud{transform:rotate(180deg)}
 #ftx{font-size:20px;font-weight:700;color:#FAC775;line-height:1.3}
-#fti{font-size:34px;color:#FAC775;display:none;margin-bottom:4px}
+#fti{display:none;margin:2px 0 10px;height:50px}
+.ph{width:28px;height:48px;margin:0 auto;border:3px solid #FAC775;border-radius:7px;position:relative;animation:rot 2.4s ease-in-out infinite}
+.ph span{position:absolute;top:4px;left:50%;width:8px;height:3px;margin-left:-4px;border-radius:2px;background:#FAC775}
+.ph::after{content:'';position:absolute;bottom:4px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;border:2px solid #FAC775;box-sizing:border-box}
+@keyframes rot{0%,25%{transform:rotate(0)}60%,90%{transform:rotate(180deg)}100%{transform:rotate(180deg)}}
+#ft.ud .ph{animation:none}
 #back{background:#fff;transform:rotateY(180deg);color:#5E5E5E;font-size:15px;gap:8px}
 #cap{margin:18px 0 0;font-size:24px;font-weight:700;color:#FAC775;opacity:0;transition:opacity .6s .6s;text-align:center;padding:0 16px}
 #fog{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;touch-action:none}
@@ -99,9 +104,9 @@ body{font-family:Nunito,system-ui,sans-serif;color:#E1F5EE;user-select:none;-web
 <div id="rays"></div>
 <div class="msg" id="msg"><div><span class="w">¡Feliz</span> <span class="w">Navidad,</span></div><div><span class="w big">Nano!</span></div></div>
 <div id="gift"><p id="hint">¡Tienes un regalo! Tócalo</p><div id="bwrap"><div id="box" role="button" aria-label="Toca el regalo"><div id="bd"><div class="rv" style="top:0;height:114px"></div></div><div id="ld"><div class="rv" style="top:0;height:38px;left:86px"></div><div class="bw" id="bw"><span style="left:0;transform:rotate(-20deg)"></span><span style="right:0;transform:scaleX(-1) rotate(-20deg)"></span></div></div></div></div></div>
-<div id="reveal"><div id="card" role="button" aria-label="Toca para descubrir"><div id="ci"><div class="fc" id="front"><div class="rib1"></div><div class="rib2"></div><div id="ft"><div id="fti"><i class="ti ti-device-mobile-rotated" aria-hidden="true"></i></div><div id="ftx">Toca aquí<br>para descubrir</div></div></div><div class="fc" id="back"><i class="ti ti-photo" style="font-size:34px" aria-hidden="true"></i><span>Aquí irá la foto del regalo</span></div></div></div><p id="cap">Tu regalo</p></div>
+<div id="reveal"><div id="card" role="button" aria-label="Toca para descubrir"><div id="ci"><div class="fc" id="front"><div class="rib1"></div><div class="rib2"></div><div id="ft"><div id="fti"><div class="ph"><span></span></div></div><div id="ftx">Toca aquí<br>para descubrir</div></div></div><div class="fc" id="back"><i class="ti ti-photo" style="font-size:34px" aria-hidden="true"></i><span>Aquí irá la foto del regalo</span></div></div></div><p id="cap">Tu regalo</p></div>
 <canvas id="fog"></canvas>
-<div class="panel" id="blow"><p id="bt">¡Uy, mucho humo! Sopla para despejarlo</p><div class="meter"><div class="bar" id="mbar"></div></div><p id="pct" class="small">Humo despejado: 0%</p><p id="alt" class="small">o desliza el dedo sobre el humo</p></div>
+<div class="panel" id="blow"><p id="bt">¡Uy, mucho humo! Sopla para despejarlo</p><div class="meter"><div class="bar" id="mbar"></div></div><p id="pct" class="small">Humo despejado: 0%</p><div id="brow" style="display:none;align-items:center;gap:8px;width:100%"><span class="small" style="white-space:nowrap">Tu soplido</span><div class="meter" style="height:8px"><div class="bar" id="bbar" style="background:#9FE1CB;transition:width .05s"></div></div></div><button id="micB" style="display:none;height:44px;padding:0 20px;border-radius:22px;border:0;background:#FAC775;color:#412402;font:700 16px Nunito,sans-serif;align-items:center;gap:6px"><i class="ti ti-microphone" aria-hidden="true"></i> Activar micrófono</button><p id="alt" class="small">o desliza el dedo sobre el humo</p></div>
 <div class="panel" id="say"><p class="small">Para abrirlo, di en voz alta:</p><p id="phr">“Gracias Nico y Cris, los quiero mucho”</p><div class="meter"><div class="bar" id="vbar"></div><div id="vtar"></div></div><p id="sst" class="small">Habla fuerte, hasta pasar la raya</p><p id="heard" class="small"></p><button id="talk"><i class="ti ti-microphone" aria-hidden="true"></i><span id="tlab">Toca y habla</span></button><button id="done">Ya lo dije</button></div>
 <canvas id="cv"></canvas>
 <div id="fl"></div>
@@ -121,6 +126,7 @@ body{font-family:Nunito,system-ui,sans-serif;color:#E1F5EE;user-select:none;-web
 const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const st=$('st'),cv=$('cv'),cx=cv.getContext('2d'),fog=$('fog'),fx=fog.getContext('2d'),msg=$('msg'),gift=$('gift'),box=$('box'),bwrap=$('bwrap'),ld=$('ld'),bd=$('bd'),bw=$('bw'),rev=$('reveal'),card=$('card'),ci=$('ci'),front=$('front'),ft=$('ft'),ftx=$('ftx'),fti=$('fti'),cap=$('cap'),hint=$('hint'),rays=$('rays'),fl=$('fl'),blow=$('blow'),mbar=$('mbar'),pct=$('pct'),bt=$('bt'),alt=$('alt'),again=$('again');
+const micB=$('micB'),brow=$('brow'),bbar=$('bbar');
 const say=$('say'),vbar=$('vbar'),vtar=$('vtar'),sst=$('sst'),heard=$('heard'),talk=$('talk'),tlab=$('tlab'),doneB=$('done');
 const cols=['#D4537E','#FAC775','#1D9E75','#E24B4A','#ffffff','#97C459'];
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -173,13 +179,18 @@ tm.push(setTimeout(()=>{fl.style.opacity=.9;buzz([60,40,120]);tm.push(setTimeout
 
 /* ---------- Smoke ---------- */
 function startFog(){const W=st.clientWidth,H=st.clientHeight;fog.width=W;fog.height=H;puffs=[];total=0;const n=Math.round(Math.max(110,W*H/2600));for(let i=0;i<n;i++){const a=Math.random()*7,d=Math.random()*Math.max(W,H)*.55;const p={x:W/2+(Math.random()-.5)*30,y:H*.5+(Math.random()-.5)*30,vx:Math.cos(a)*d/9,vy:Math.sin(a)*d/9,r:50+Math.random()*60,al:0,tal:.8+Math.random()*.2,ph:Math.random()*7};total+=p.tal;puffs.push(p)}phase='in';fog.style.opacity=1;fog.style.transition='none';cancelAnimationFrame(raf);loop();
-tm.push(setTimeout(()=>{phase='blow';blow.style.display='flex';fog.style.pointerEvents='auto';duck(.05);if(micOK)startBlowMic();else{bt.textContent='¡Uy, mucho humo! Despéjalo con el dedo';alt.textContent='Desliza el dedo sobre el humo'}},1100))}
-async function getMic(){sess('play-and-record');return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}})}
+tm.push(setTimeout(()=>{phase='blow';blow.style.display='flex';fog.style.pointerEvents='auto';duck(.05);if(micOK)startBlowMic();else{bt.textContent='¡Uy, mucho humo! Sopla o despéjalo con el dedo';alt.textContent='Activa el micrófono para soplar, o desliza el dedo';micB.style.display='flex'}},1100))}
+micB.addEventListener('click',()=>{if(phase!=='blow')return;A();startBlowMic()});
+async function getMic(){sess('play-and-record');return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
 function releaseMic(){if(stream)stream.getTracks().forEach(k=>k.stop());stream=null;an=null;sess('playback');setTimeout(()=>{A();if(keep&&keep.paused){const p=keep.play();if(p&&p.catch)p.catch(()=>{})}},150)}
-function attachAnalyser(s){stream=s;A();const src=ac.createMediaStreamSource(s);an=ac.createAnalyser();an.fftSize=1024;buf=new Float32Array(an.fftSize);src.connect(an);cal=[]}
+function attachAnalyser(s){stream=s;A();const src=ac.createMediaStreamSource(s);an=ac.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.3;buf=new Float32Array(an.fftSize);fbuf=new Uint8Array(an.frequencyBinCount);src.connect(an);cal=[];nf=1;setTimeout(()=>A(),50);setTimeout(()=>A(),400)}
 function rms(){if(!an)return 0;an.getFloatTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++)s+=buf[i]*buf[i];return Math.sqrt(s/buf.length)}
-async function startBlowMic(){bt.textContent='¡Uy, mucho humo! ¡Sopla fuerte al micrófono!';alt.textContent='(o desliza el dedo)';try{const s=await getMic();if(phase!=='blow'){s.getTracks().forEach(k=>k.stop());sess('playback');return}attachAnalyser(s);dbg.mic='blow ok'}catch(e){dbg.mic='blow err '+e.name;sess('playback');bt.textContent='¡Uy, mucho humo! Despéjalo con el dedo';alt.textContent='Desliza el dedo sobre el humo'}}
-function blowLevel(){if(!an)return 0;const r=rms();if(cal.length<20){cal.push(r);floor=cal.reduce((a,b)=>a+b)/cal.length;return 0}return Math.max(0,Math.min(1,(r-floor*2.5-.015)*9))}
+async function startBlowMic(){bt.textContent='¡Uy, mucho humo! ¡Sopla fuerte al micrófono!';alt.textContent='(o desliza el dedo)';micB.style.display='none';brow.style.display='flex';try{const s=await getMic();if(phase!=='blow'){s.getTracks().forEach(k=>k.stop());sess('playback');return}attachAnalyser(s);dbg.mic='blow ok'}catch(e){dbg.mic='blow err '+e.name;sess('playback');brow.style.display='none';micB.style.display='flex';bt.textContent='¡Uy, mucho humo! Despéjalo con el dedo';alt.textContent='Desliza el dedo sobre el humo, o activa el micrófono'}}
+let fbuf=null,nf=1;
+function blowLevel(){if(!an)return 0;const r=rms();an.getByteFrequencyData(fbuf);const hz=ac.sampleRate/an.fftSize;let lo=0,n=0;for(let i=1;i*hz<900;i++){lo+=fbuf[i];n++}lo=n?lo/n/255:0;
+  if(r<nf)nf=r;else nf+=(r-nf)*.003;
+  const a=Math.max(0,Math.min(1,(r-nf*2-.006)*14)),b=Math.max(0,Math.min(1,(lo-.35)*2.2)),lv=Math.max(a,b);
+  dbg.rms=Math.round(r*1000)/1000;dbg.low=Math.round(lo*100)/100;dbg.blow=Math.round(lv*100)/100;bbar.style.width=Math.round(lv*100)+'%';return lv>.08?lv:0}
 function loop(){t++;const W=fog.width,H=fog.height,s=phase==='blow'?blowLevel():0;
 fx.clearRect(0,0,W,H);let cov=0;for(const p of puffs){if(phase==='vanish'){p.al*=.86}else if(phase!=='blow'||p.tal>0)p.al+=(p.tal-p.al)*.08;
 if(s>0){const dx=p.x-W/2,dy=p.y-H/2,d=Math.hypot(dx,dy)||1;p.vx+=dx/d*s*1.8+(Math.random()-.5)*s;p.vy+=dy/d*s*1.4-s*.6;p.tal-=s*.022*(.5+Math.random())}
@@ -198,16 +209,16 @@ const fup=()=>{fdown=false;fpt=null};fog.addEventListener('pointerup',fup);fog.a
 /* ---------- Phone flip ---------- */
 function setCard(txt,ud,icon){ftx.innerHTML=txt;ft.classList.toggle('ud',!!ud);fti.style.display=icon?'block':'none'}
 function wrong(){card.classList.remove('no');void card.offsetWidth;card.classList.add('no');bell(523.25,.4,.18);bell(392,.6,.18,.15);buzz([40,60,40])}
-const FLIP='¡Uy! Así no se abre.<br>Pon el teléfono boca abajo y vuelve a tocarlo';
-function isUD(){if(gy!=null&&Math.abs(gy)>5)return Math.sign(gy)===-(upSign||-1);if(gy==null&&motionAvail)return beta<-30;return false}
-function isUp(){if(gy!=null&&Math.abs(gy)>5)return Math.sign(gy)===(upSign||-1);if(gy==null&&motionAvail)return beta>35;return false}
+const FLIP='¡Uy! Así no se abre.<br>Gira el teléfono al revés, de cabeza, y vuelve a tocarlo';
+function isUD(){if(gy!=null&&Math.abs(gy)>5)return Math.sign(gy)===-(upSign||-1);if(gy==null&&motionAvail)return beta<-35&&beta>-145;return false}
+function isUp(){if(gy!=null&&Math.abs(gy)>5)return Math.sign(gy)===(upSign||-1);if(gy==null&&motionAvail)return beta>35&&beta<145;return false}
 function orient(){if(cstate==='needFlip'){const ud=isUD();setCard(ud?'¡Eso!<br>Ahora tócalo':FLIP,ud,!ud)}else if(cstate==='needUpright'&&isUp())toSay()}
 function onMot(e){const a=e.accelerationIncludingGravity;if(!a||a.y==null)return;dbg.mEvents++;motionAvail=true;gy=a.y;dbg.gy=gy;orient()}
 function onOri(e){if(e.beta==null)return;dbg.mEvents++;motionAvail=true;beta=e.beta;dbg.beta=beta;if(gy==null)orient()}
 function listenMotion(){if(motionOn)return;motionOn=true;window.addEventListener('devicemotion',onMot);window.addEventListener('deviceorientation',onOri)}
 card.addEventListener('click',()=>{
 if(cstate==='ready'){if(gy!=null&&Math.abs(gy)>4){upSign=Math.sign(gy);dbg.upSign=upSign}front.classList.remove('pl');wrong();setCard(FLIP,false,true);cstate='needFlip';return}
-if(cstate==='needFlip'){if(motionAvail&&!isUD()){wrong();setCard('¡Boca abajo!<br>De verdad, dale la vuelta',false,true);return}cstate='needUpright';bell(1568,.6,.18);bell(2093,.8,.15,.1);jingle(.2,8);buzz(60);if(motionAvail)setCard('¡Ahora ponlo derecho otra vez!',true,true);else{setCard('¡Bien! Ahora ponlo derecho otra vez',false,true);tm.push(setTimeout(toSay,2200))}}});
+if(cstate==='needFlip'){if(motionAvail&&!isUD()){wrong();setCard('¡Al revés!<br>Gíralo de cabeza, con la pantalla mirándote',false,true);return}cstate='needUpright';bell(1568,.6,.18);bell(2093,.8,.15,.1);jingle(.2,8);buzz(60);if(motionAvail)setCard('¡Ahora gíralo derecho otra vez!',true,true);else{setCard('¡Bien! Ahora gíralo derecho otra vez',false,true);tm.push(setTimeout(toSay,2200))}}});
 
 /* ---------- Magic phrase ---------- */
 let rec=null,listening=false,matched=false,loudFrames=0,sayRaf=0,sayDone=false,recErr='',tries=0;
@@ -240,7 +251,7 @@ doneB.addEventListener('click',()=>{if(cstate!=='say')return;say.style.display='
 
 function bigReveal(){if(cstate!=='say')return;cstate='done';rev.classList.remove('up');fl.style.opacity=1;tm.push(setTimeout(()=>{fl.style.opacity=0},220));st.classList.remove('quake');void st.offsetWidth;st.classList.add('quake');boom();buzz([100,50,200]);setCard('',false,false);ci.classList.add('f');cap.style.opacity=1;rays.style.opacity=.4;tm.push(setTimeout(()=>{conf(200);[523.25,659.25,783.99,1046.5].forEach(f=>bell(f,2.5,.14));[2093,1760,1568,1318.5,1174.7,1046.5].forEach((f,i)=>bell(f,.9,.09,.2+i*.09));jingle(.25,40)},250));tm.push(setTimeout(()=>{again.style.display='flex'},3500))}
 
-function reset(){tm.forEach(clearTimeout);tm=[];cancelAnimationFrame(raf);cancelAnimationFrame(sayRaf);listening=false;try{rec&&rec.abort()}catch(e){}rec=null;releaseMic();duck();puffs=[];phase='';done=false;taps=0;mv=0;cstate='';tries=0;cv.style.transition='none';cv.style.opacity=1;cv.style.pointerEvents='auto';msg.classList.remove('go');msg.style.transition='none';msg.style.opacity=1;msg.style.transform='';msg.querySelectorAll('.w').forEach(w=>w.style.animationDelay='');gift.style.opacity=0;gift.style.pointerEvents='none';bwrap.style.transform='';box.className='';ld.style.transform='';ld.style.opacity=1;bd.style.transform='';bd.style.opacity=1;bw.style.transform='';hint.style.opacity=1;hint.textContent=lines[0];rev.style.opacity=0;rev.style.transform='scale(.4)';rev.style.pointerEvents='none';rev.classList.remove('up');ci.classList.remove('f');front.classList.remove('pl');setCard('Toca aquí<br>para descubrir',false,false);cap.style.opacity=0;rays.style.opacity=0;fl.style.opacity=0;blow.style.display='none';say.style.display='none';talk.style.display='flex';talk.classList.remove('live');tlab.textContent='Toca y habla';doneB.style.display='none';heard.textContent='';sst.textContent='Habla fuerte, hasta pasar la raya';mbar.style.width='0';pct.textContent='Humo despejado: 0%';fog.style.pointerEvents='none';st.classList.remove('quake');again.style.display='none';cover();fx.clearRect(0,0,fog.width,fog.height)}
+function reset(){tm.forEach(clearTimeout);tm=[];cancelAnimationFrame(raf);cancelAnimationFrame(sayRaf);listening=false;try{rec&&rec.abort()}catch(e){}rec=null;releaseMic();duck();puffs=[];phase='';done=false;taps=0;mv=0;cstate='';tries=0;cv.style.transition='none';cv.style.opacity=1;cv.style.pointerEvents='auto';msg.classList.remove('go');msg.style.transition='none';msg.style.opacity=1;msg.style.transform='';msg.querySelectorAll('.w').forEach(w=>w.style.animationDelay='');gift.style.opacity=0;gift.style.pointerEvents='none';bwrap.style.transform='';box.className='';ld.style.transform='';ld.style.opacity=1;bd.style.transform='';bd.style.opacity=1;bw.style.transform='';hint.style.opacity=1;hint.textContent=lines[0];rev.style.opacity=0;rev.style.transform='scale(.4)';rev.style.pointerEvents='none';rev.classList.remove('up');ci.classList.remove('f');front.classList.remove('pl');setCard('Toca aquí<br>para descubrir',false,false);cap.style.opacity=0;rays.style.opacity=0;fl.style.opacity=0;blow.style.display='none';micB.style.display='none';brow.style.display='none';bbar.style.width='0';say.style.display='none';talk.style.display='flex';talk.classList.remove('live');tlab.textContent='Toca y habla';doneB.style.display='none';heard.textContent='';sst.textContent='Habla fuerte, hasta pasar la raya';mbar.style.width='0';pct.textContent='Humo despejado: 0%';fog.style.pointerEvents='none';st.classList.remove('quake');again.style.display='none';cover();fx.clearRect(0,0,fog.width,fog.height)}
 again.addEventListener('click',reset);
 
 const sb=$('snd');sb.addEventListener('click',()=>{muted=!muted;if(master)master.gain.value=muted?0:1;sb.innerHTML=muted?'<i class="ti ti-volume-off" aria-hidden="true"></i>':'<i class="ti ti-volume" aria-hidden="true"></i>'});
