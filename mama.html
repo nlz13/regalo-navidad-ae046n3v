@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Feliz Navidad, Mamá</title>
+<title>Feliz Navidad, Melbs</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="claude:search" content="An interactive Christmas gift opening for a phone. The viewer scratches a festive card to uncover a holiday greeting, taps a wrapped present until it bursts open, blows into the microphone or swipes to clear smoke, flips the phone upside down and back, then says a thank-you phrase out loud to reveal the gift. Snowy dark green scene with gold, red and pink, Jingle Bells music and bell sounds. Similar to a digital scratch card or virtual unwrapping.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
@@ -147,7 +147,7 @@ body{font-family:Nunito,system-ui,sans-serif;color:#E1F5EE;user-select:none;-web
 <use href="#orc" transform="translate(300 120) scale(.65)"/><use href="#orc" transform="translate(330 98) scale(.75)"/><use href="#orc" transform="translate(362 70) scale(.8)"/>
 </g></svg><div class="lights" id="lights"></div></div>
 <div id="rays"></div>
-<div class="msg" id="msg"><div><span class="w">¡Feliz</span> <span class="w">Navidad,</span></div><div><span class="w big">Mamá!</span></div></div>
+<div class="msg" id="msg"><div><span class="w">¡Feliz</span> <span class="w">Navidad,</span></div><div><span class="w big">Melbs!</span></div></div>
 <div id="gift"><p id="hint">¡Tienes un regalo! Tócalo</p><div id="bwrap"><div id="box" role="button" aria-label="Toca el regalo"><div id="bd"><div class="rv" style="top:0;height:114px"></div></div><div id="ld"><div class="rv" style="top:0;height:38px;left:86px"></div><div class="bw" id="bw"><span style="left:0;transform:rotate(-20deg)"></span><span style="right:0;transform:scaleX(-1) rotate(-20deg)"></span></div></div></div></div><p id="th">Toca el regalo otra vez</p></div>
 <div id="reveal"><div id="card" role="button" aria-label="Toca para descubrir"><div id="ci"><div class="fc" id="front"><div class="rib1"></div><div class="rib2"></div><div id="ft"><div id="fti"><div class="ph"><span></span></div></div><div id="ftx">Toca aquí<br>para descubrir</div></div></div><div class="fc" id="back"><img id="pimg" alt="" style="display:none"><img id="simg" alt="" style="display:none"><i class="ti ti-photo" style="font-size:34px" aria-hidden="true"></i><span>Aquí irá la foto del regalo</span></div></div></div><p id="cap">Tu regalo</p></div>
 <canvas id="fog"></canvas>
@@ -161,7 +161,7 @@ body{font-family:Nunito,system-ui,sans-serif;color:#E1F5EE;user-select:none;-web
 <button id="again"><i class="ti ti-refresh" aria-hidden="true"></i> Ver otra vez</button>
 <div id="intro">
 <div class="gbox"><div style="position:absolute;bottom:0;width:90px;height:60px;background:#7F3C8D radial-gradient(#F4C0D1 22%,transparent 26%) 0 0/16px 16px;border-radius:6px"></div><div style="position:absolute;top:8px;left:-6px;width:102px;height:22px;background:#6A2E77;border-radius:6px"></div><div style="position:absolute;left:39px;top:8px;width:12px;height:76px;background:#FAC775"></div></div>
-<h1>Un regalo para Mamá</h1>
+<h1>Un regalo para Melbs</h1>
 <p>Sube el volumen y prepárate.</p>
 <p id="note">Te pediremos permiso para usar el micrófono, la voz y el movimiento del teléfono. Acepta todo para la experiencia completa.</p>
 <button id="go">Empezar</button>
@@ -204,10 +204,11 @@ function whistle(blasts,len){if(muted)return;A();let s=now();for(let k=0;k<blast
 let crowdG=null;
 function crowd(level,secs){A();if(!crowdG){crowdG=ac.createGain();crowdG.gain.value=0;const src=ac.createBufferSource();src.buffer=nb;src.loop=true;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=650;bp.Q.value=.5;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;src.connect(bp).connect(lp).connect(crowdG).connect(master);src.start()}crowdG.gain.setTargetAtTime(muted?0:level,ac.currentTime,(secs||.6)/3)}
 function cheer(){crowd(.55,.4);tm.push(setTimeout(()=>crowd(.14,2.5),1800))}
-const N={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99};
-const mel=[['E',1],['E',1],['E',2],['E',1],['E',1],['E',2],['E',1],['G',1],['C',1.5],['D',.5],['E',4],['F',1],['F',1],['F',1.5],['F',.5],['F',1],['E',1],['E',.5],['E',.5],['E',1],['D',1],['D',1],['E',1],['D',2],['G',2],['E',1],['E',1],['E',2],['E',1],['E',1],['E',2],['E',1],['G',1],['C',1.5],['D',.5],['E',4],['F',1],['F',1],['F',1.5],['F',.5],['F',1],['E',1],['E',.5],['E',.5],['G',1],['G',1],['F',1],['D',1],['C',4]];
-const bass=[130.81,130.81,130.81,130.81,174.61,130.81,146.83,196,130.81,130.81,130.81,130.81,174.61,130.81,196,130.81];const beat=.36;
-function song(t0){let t=t0;for(const[n,b]of mel){bellAt(N[n],t,b*beat*1.5+.35,.55,musicG);t+=b*beat}bass.forEach((f,i)=>{toneAt(f,t0+i*4*beat,beat*1.8,'triangle',.45,musicG);toneAt(f*1.5,t0+(i*4+2)*beat,beat*1.6,'triangle',.3,musicG)});for(let j=0;j<64;j++)jingleAt(t0+j*beat,j%2?.12:.2,3,musicG);return t0+64*beat}
+const N={G4:392,A4:440,B4:493.88,C:523.25,D:587.33,E:659.25,F:698.46};
+/* We Wish You a Merry Christmas (traditional, public domain), 3/4 */
+const mel=[['C',1],['C',.5],['D',.5],['C',.5],['B4',.5],['A4',1],['A4',1],['A4',1],['D',1],['D',.5],['E',.5],['D',.5],['C',.5],['B4',1],['G4',1],['G4',1],['E',1],['E',.5],['F',.5],['E',.5],['D',.5],['C',1],['A4',1],['G4',.5],['G4',.5],['A4',1],['D',1],['B4',1],['C',2],['G4',1]];
+const bass=[130.81,174.61,146.83,196,130.81,174.61,196,130.81];const beat=.4;
+function song(t0){let t=t0;for(const[n,b]of mel){bellAt(N[n]*2,t,b*beat*1.5+.35,.5,musicG);t+=b*beat}bass.forEach((f,i)=>{toneAt(f,t0+i*3*beat,beat*1.8,'triangle',.45,musicG);toneAt(f*1.5,t0+(i*3+1)*beat,beat*.9,'triangle',.22,musicG);toneAt(f*1.5,t0+(i*3+2)*beat,beat*.9,'triangle',.22,musicG)});for(let j=0;j<24;j++)jingleAt(t0+j*beat,j%3?.1:.2,3,musicG);return t0+24*beat}
 function startMusic(){if(mPlaying||!musicOn)return;A();mPlaying=true;let next=ac.currentTime+.15;const go=()=>{next=song(next);mTimer=setTimeout(go,Math.max(100,(next-ac.currentTime-1.5)*1000))};go()}
 function stopMusic(){clearTimeout(mTimer);mPlaying=false;if(!ac)return;const old=musicG;old.gain.setTargetAtTime(0,ac.currentTime,.08);setTimeout(()=>old.disconnect(),600);musicG=ac.createGain();musicG.gain.value=MV;musicG.connect(master)}
 function duck(lv){if(ac&&musicG)musicG.gain.setTargetAtTime(lv==null?MV:lv,ac.currentTime,.3)}
