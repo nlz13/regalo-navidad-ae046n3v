@@ -234,7 +234,7 @@ tm.push(setTimeout(()=>{fl.style.opacity=.9;buzz([60,40,120]);tm.push(setTimeout
 
 /* ---------- Smoke ---------- */
 function startFog(){const W=st.clientWidth,H=st.clientHeight;fog.width=W;fog.height=H;puffs=[];total=0;const n=Math.round(Math.max(110,W*H/2600));for(let i=0;i<n;i++){const a=Math.random()*7,d=Math.random()*Math.max(W,H)*.55;const p={x:W/2+(Math.random()-.5)*30,y:H*.5+(Math.random()-.5)*30,vx:Math.cos(a)*d/9,vy:Math.sin(a)*d/9,r:50+Math.random()*60,al:0,tal:.8+Math.random()*.2,ph:Math.random()*7,c:Math.random()<.6?'236,236,236':(Math.random()<.6?'240,149,149':'250,199,117')};total+=p.tal;puffs.push(p)}phase='in';crowd(.16,1);fog.style.opacity=1;fog.style.transition='none';cancelAnimationFrame(raf);loop();
-tm.push(setTimeout(()=>{phase='blow';blowAt=performance.now();blow.style.display='flex';fog.style.pointerEvents='auto';duck(.05);bsm=0;fingerAt=0;fingerMsg=false;if(micOK){fingerAt=performance.now()+5000;fingerMsg=true;startBlowMic()}else{bt.textContent='¡Uy, cuántas bengalas! Sopla o despéjalo con el dedo';alt.textContent='Activa el micrófono para soplar, o desliza el dedo';micB.style.display='flex'}},1100))}
+tm.push(setTimeout(()=>{phase='blow';blowAt=performance.now();fbase=0;blow.style.display='flex';fog.style.pointerEvents='auto';duck(.05);bsm=0;fingerAt=0;fingerMsg=false;if(micOK){fingerAt=performance.now()+5000;fingerMsg=true;startBlowMic()}else{bt.textContent='¡Uy, cuántas bengalas! Sopla o despéjalo con el dedo';alt.textContent='Activa el micrófono para soplar, o desliza el dedo';micB.style.display='flex'}},1100))}
 micB.addEventListener('click',()=>{if(phase!=='blow')return;A();startBlowMic()});
 async function getMic(){sess('play-and-record');return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
 function releaseMic(){if(stream)stream.getTracks().forEach(k=>k.stop());stream=null;an=null;sess('playback');setTimeout(()=>{A();if(keep&&keep.paused){const p=keep.play();if(p&&p.catch)p.catch(()=>{})}},150)}
@@ -248,7 +248,7 @@ function blowLevel(){if(!an)return 0;const r=rms();an.getByteFrequencyData(fbuf)
   const a=Math.max(0,Math.min(1,(r-nf*3-.03)*6)),b=Math.max(0,Math.min(1,(lo-.6)*3)),lv=Math.max(a,b);
   bsm+=(lv-bsm)*(lv>bsm?.25:.12);
   dbg.rms=Math.round(r*1000)/1000;dbg.low=Math.round(lo*100)/100;dbg.blow=Math.round(bsm*100)/100;bbar.style.width=Math.round(bsm*100)+'%';return bsm>.15?bsm:0}
-let bsm=0,fingerAt=0,fingerMsg=false,blowAt=0;
+let bsm=0,fingerAt=0,fingerMsg=false,blowAt=0,fbase=0;
 function loop(){t++;const W=fog.width,H=fog.height,s=phase==='blow'?blowLevel():0;
 fx.clearRect(0,0,W,H);let cov=0;for(const p of puffs){if(phase==='vanish'){p.al*=.989;p.vy-=.13}else if(phase!=='blow'||p.tal>0)p.al+=(p.tal-p.al)*.08;
 if(s>0){const dx=p.x-W/2;p.vx+=dx/W*s*.5+(Math.random()-.5)*s*.5;p.vy-=s*(.45+Math.random()*.45)*(1.25-p.y/H*.4);p.tal-=s*.0035*(.5+Math.random())}
@@ -257,7 +257,7 @@ const fr=phase==='vanish'?.97:.9;p.vx*=fr;p.vy*=fr;p.x+=p.vx+Math.sin(t*.02+p.ph
 if(p.al>.01){const g=fx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);g.addColorStop(0,'rgba('+p.c+','+p.al+')');g.addColorStop(1,'rgba('+p.c+',0)');fx.fillStyle=g;fx.beginPath();fx.arc(p.x,p.y,p.r,0,7);fx.fill()}
 if(p.x>-p.r*.5&&p.x<W+p.r*.5&&p.y>-p.r*.5&&p.y<H+p.r*.5)cov+=phase==='blow'?p.tal:p.al}
 if(phase==='blow'&&fingerMsg){const left=Math.ceil((fingerAt-performance.now())/1000);if(left>0)alt.textContent='Sopla... en '+left+' s también podrás usar el dedo';else{alt.textContent='¿No funciona? Ahora también puedes deslizar el dedo';fingerMsg=false}}
-if(phase==='blow'){const cl=Math.max(0,1-cov/total),g=Math.min(1,cl/.6);mbar.style.width=Math.round(g*100)+'%';pct.textContent='Humo despejado: '+Math.round(g*100)+'%';if(s>.25&&t%6===0)sparks(W/2+(Math.random()-.5)*W*.5,H/2+(Math.random()-.5)*H*.3,1);if(cl>=.6&&performance.now()-blowAt>1500)vanish()}
+if(phase==='blow'){if(!fbase)fbase=cov||1;const cl=Math.max(0,1-cov/fbase),g=Math.min(1,cl/.6);mbar.style.width=Math.round(g*100)+'%';pct.textContent='Humo despejado: '+Math.round(g*100)+'%';if(s>.25&&t%6===0)sparks(W/2+(Math.random()-.5)*W*.5,H/2+(Math.random()-.5)*H*.3,1);if(cl>=.6&&performance.now()-blowAt>1500)vanish()}
 if(phase!=='done')raf=requestAnimationFrame(loop)}
 function vanish(){phase='vanish';blow.style.display='none';fog.style.pointerEvents='none';fdown=false;const W=fog.width,H=fog.height;for(const p of puffs){p.vx+=(Math.random()-.5)*2.5;p.vy-=2+Math.random()*3}releaseMic();duck();crowd(.1,1);whoosh(2.4,900,.3);[1046.5,1174.7,1318.5,1568,1760,2093,2349,2637].forEach((f,i)=>bell(f,.8,.12,i*.07));jingle(.2,8);tm.push(setTimeout(cardReady,2400))}
 function cardReady(){phase='done';cancelAnimationFrame(raf);fx.clearRect(0,0,fog.width,fog.height);front.classList.add('pl');rev.style.pointerEvents='auto';cstate='ready'}
