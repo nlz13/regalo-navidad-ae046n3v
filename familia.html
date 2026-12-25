@@ -137,7 +137,7 @@ function check(){const pw=40,ph=Math.max(1,Math.round(40/aspect));probe.width=pw
 function reveal(){if(revealed)return;revealed=true;down=false;sc.classList.add('gone');$('shine').style.display='none';$('bar').style.opacity=0;
  const f=$('flash');f.style.transition='none';f.style.opacity=.9;requestAnimationFrame(()=>{f.style.transition='opacity .7s';f.style.opacity=0});
  document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');wrap.classList.add('won');
- const m=$('msg');m.textContent='🎉 ¡¡SORPRESA!! 🎉';m.classList.add('pulse');$('ttl').classList.add('party');
+ $('msg').style.visibility='hidden';$('ttl').classList.add('party');
  if(navigator.vibrate)navigator.vibrate([80,40,160]);
  if(ac){fanfare();boom(.8);setTimeout(()=>song(ac.currentTime+.05),1400)}
  const B=innerHeight;confettiFrom(0,B,1,90);confettiFrom(innerWidth,B,-1,90);
